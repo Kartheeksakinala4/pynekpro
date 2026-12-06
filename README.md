@@ -167,7 +167,7 @@ default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: bl
 
 If your APIs live on another origin, add that origin to `connect-src`.
 
-**Caching.** CSS and JS are cached for 7 days and are not fingerprinted. After a deploy, either accept that delay or add `?v=N` to the asset URLs.
+**Caching.** Every CSS and JS link carries a content-hash version (for example `style.css?v=28a13a04`). When a file changes, its URL changes, so browsers never combine new HTML with old cached styles or scripts. If you edit a CSS or JS file by hand, update its `?v=` value in the HTML (any new value works).
 
 ---
 
