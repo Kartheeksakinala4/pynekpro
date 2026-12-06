@@ -2,5 +2,6 @@
 User-agent: *
 Allow: /
 Disallow: /articles/article-template.html
+Disallow: /404.html
 
 Sitemap: https://pynekpro.com/sitemap.xml

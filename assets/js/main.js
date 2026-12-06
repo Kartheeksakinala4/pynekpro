@@ -79,6 +79,66 @@
     return window.PYNEK_CONFIG || {};
   }
 
+  /** POST JSON. Resolves { ok, status, data } — never throws for HTTP errors. */
+  function postJSON(endpoint, payload) {
+    return fetchWithTimeout(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+      credentials: "same-origin"
+    }, config().requestTimeoutMs).then(function (res) {
+      return res.text().then(function (text) {
+        var data = {};
+        try { data = text ? JSON.parse(text) : {}; } catch (e) { data = {}; }
+        return { ok: res.ok, status: res.status, data: data && typeof data === "object" ? data : {} };
+      });
+    });
+  }
+
+  /** Render an accessible status callout into a container. kind: ok | error | warn | info */
+  function showStatus(container, kind, title, text, extra, focus) {
+    if (!container) return null;
+    clear(container);
+    if (!kind) return null;
+    var cls = { ok: "callout--ok", error: "callout--risk", warn: "callout--warn", info: "callout--neutral" }[kind];
+    var ic = { ok: "check-circle", error: "alert-triangle", warn: "alert-circle", info: "info" }[kind];
+    var body = [el("p", null, [title ? el("strong", { text: title + " " }) : null, text || ""])];
+    if (extra) body.push(extra);
+    var box = el("div", { className: "callout " + cls, tabindex: "-1" }, [icon(ic), el("div", null, body)]);
+    container.appendChild(box);
+    if (focus !== false) box.focus();
+    return box;
+  }
+
+  function mailtoParagraph(prefix, address) {
+    if (!address) return null;
+    return el("p", null, [prefix + " ", el("a", { href: "mailto:" + address, text: address }), "."]);
+  }
+
+  /** Persist small, non-sensitive UI state in localStorage (fails silently). */
+  var store = {
+    get: function (key, fallback) {
+      try { var v = window.localStorage.getItem("pynek:" + key); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; }
+    },
+    set: function (key, value) {
+      try { window.localStorage.setItem("pynek:" + key, JSON.stringify(value)); return true; } catch (e) { return false; }
+    },
+    remove: function (key) {
+      try { window.localStorage.removeItem("pynek:" + key); } catch (e) { /* ignore */ }
+    }
+  };
+
+  /** Trigger a download of a text file generated on the device. */
+  function downloadText(filename, text) {
+    var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = el("a", { href: url, download: filename });
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
   window.PYNEK = {
     el: el,
     icon: icon,
@@ -86,6 +146,11 @@
     formatBytes: formatBytes,
     prefersReducedMotion: prefersReducedMotion,
     fetchWithTimeout: fetchWithTimeout,
+    postJSON: postJSON,
+    showStatus: showStatus,
+    mailtoParagraph: mailtoParagraph,
+    store: store,
+    downloadText: downloadText,
     config: config
   };
 

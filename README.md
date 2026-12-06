@@ -1,236 +1,224 @@
-# PYNEK Pro — Website
+# PYNEK Pro — Personal Digital Protection Ecosystem
 
-**Your Digital Life. Better Protected.**
+**Your Digital Life. Your Data. Your Control.**
 
-The consumer-facing website and in-browser tools of **PYNEK Pro**, the personal digital safety platform of PYNEK Technologies Pvt. Ltd.
+This is the consumer website and product platform of **PYNEK Pro**, the digital protection brand of PYNEK Technologies Pvt. Ltd. It covers four divisions:
 
-Built with plain **HTML5, CSS3 and vanilla JavaScript (ES6+)**. It needs no frameworks, build step, package manager or third-party requests, and runs on any static host.
+- cybersecurity software
+- personal data protection and encryption
+- security hardware
+- membership and newsletter
 
----
+The site is built with plain **HTML5, CSS3 and vanilla JavaScript (ES6+)**. It needs no framework, build step or third-party requests, and runs on any static host.
 
-## Contents
-
-- [What's included](#whats-included)
-- [Run locally](#run-locally)
-- [Project structure](#project-structure)
-- [Before launch checklist](#before-launch-checklist)
-- [Deployment](#deployment)
-- [Connecting backend services](#connecting-backend-services)
-- [Security](#security)
-- [Privacy claims and how they map to the code](#privacy-claims-and-how-they-map-to-the-code)
-- [Content: adding a Knowledge Hub article](#content-adding-a-knowledge-hub-article)
-- [Extending the platform](#extending-the-platform)
-- [Browser support](#browser-support)
-- [Testing](#testing)
+> **Further documentation**
+> - [`docs/BACKEND-INTEGRATION.md`](docs/BACKEND-INTEGRATION.md): API contracts for the newsletter, forms, reputation checks, commerce, accounts and licences.
+> - [`docs/QA-REPORT.md`](docs/QA-REPORT.md): quality assurance results.
 
 ---
 
-## What's included
+## 1. What's included
 
-| Page | File |
+### Pages (46)
+
+| Area | Files |
 | --- | --- |
-| Home | `index.html` |
-| Products | `products.html` |
-| LinkSafe (working tool) | `products/linksafe.html` |
-| PhotoSafe (working tool) | `products/photosafe.html` |
-| CyberCheck (working tool) | `products/cybercheck.html` |
-| How It Works | `how-it-works.html` |
-| About PYNEK Pro | `about.html` |
-| Knowledge Hub (search + category filter) | `learn.html` |
-| Articles (8 sample articles + template) | `articles/*.html` |
-| Contact (validated, backend-ready form) | `contact.html` |
-| Privacy Policy | `privacy-policy.html` |
-| Terms of Service | `terms.html` |
-| Not-found page | `404.html` |
+| Core | `index.html`, `products.html` (catalogue), `software.html`, `hardware.html`, `membership.html`, `newsletter.html`, `knowledge-hub.html`, `how-it-works.html`, `about.html`, `contact.html`, `support.html`, `privacy-policy.html`, `terms.html`, `404.html` |
+| Software and data protection (`products/`) | `linksafe`, `photosafe`, `cybercheck`, `scamcheck`, `digital-footprint`, `cyber-health-check`, `filesafe`, `personal-file-vault`, `encryption-tools`, `secure-wallet`, `home-cloud` |
+| Hardware (`hardware/`) | `security-keys`, `usb-data-blockers`, `encrypted-drives`, `privacy-accessories` |
+| Knowledge Hub (`articles/`) | 16 original sample articles across 9 categories, plus `article-template.html` |
 
-### The three tools
+Every product page follows the same 12-part template:
 
-- **LinkSafe** (`assets/js/linksafe.js`) validates URLs and runs 15+ structural checks on your device: lookalike/brand impersonation, the `@` trick, IP hosts (including disguised forms), punycode/homographs, shorteners, risky downloads, embedded redirects, unusual ports, and more. It can read QR codes with the browser's native `BarcodeDetector` (camera or image), with a manual-entry fallback. It **never labels a link "safe"**. External reputation checks run only if an endpoint is configured, and the UI shows only what that service actually returns.
-- **PhotoSafe** (`assets/js/photosafe.js`) inspects JPEG/PNG/WebP structure (EXIF incl. GPS, XMP, IPTC, text chunks, comments) and removes metadata by redrawing the image on a canvas and re-encoding it. It then **re-inspects the output** and only shows "Verified" if no checked metadata remains. Photos are never uploaded.
-- **CyberCheck** (`assets/js/cybercheck.js`) is a 16-question educational assessment across 4 areas. It produces a score, an area breakdown, prioritised recommendations and an optional `.txt` summary. Answers live only in memory.
+1. Introduction
+2. Problem
+3. Solution
+4. Features
+5. Specifications
+6. Illustrations
+7. How it works
+8. Compatibility
+9. Pricing and availability
+10. FAQs
+11. Privacy and security
+12. Call to action
 
-The tool engines are exposed for reuse and testing: `window.LinkSafe.analyze(url)`, `window.PhotoSafe.inspect(arrayBuffer)` and `window.CyberCheck.score(answers)`.
+Each page also carries a newsletter signup.
+
+### Product status (honest by design)
+
+| Status | Products | What works today |
+| --- | --- | --- |
+| **Available** | LinkSafe, PhotoSafe, CyberCheck | Fully working, free, in-browser tools |
+| **Early Access** | ScamCheck India, Digital Footprint Checker, Personal Cyber Health Check | Working and free; still being refined |
+| **In Development** | FileSafe, Personal File Vault, Encryption Tools, Secure Wallet, Home Cloud | Concept pages with "Get notified" forms. FileSafe includes a working **File Integrity Checker (SHA-256) preview** |
+| **Coming Soon** | Security Keys, USB Data Blockers, Encrypted USB Drives, Privacy Accessories | Educational pages and setup guides. **No products, specifications, prices or stock are listed** |
+
+QR and link scam detection is built into LinkSafe rather than duplicated as a separate product. ScamCheck India reuses the LinkSafe engine for links found inside messages.
+
+### Working features
+
+- **LinkSafe:** 15+ local URL checks. It reads QR codes with the browser's `BarcodeDetector` and falls back to manual entry. There is a reputation-check hook, and it never shows a fabricated verdict.
+- **PhotoSafe:** inspects EXIF/GPS, XMP, IPTC and PNG/WebP metadata, removes it by re-encoding the image, verifies the output, then offers the download. Photos never leave the device.
+- **CyberCheck:** a 16-question assessment that produces a score, an area breakdown and prioritised recommendations.
+- **ScamCheck India:** checks a message for 13 indicator types and 8 named Indian scam patterns, then gives reporting guidance (1930, cybercrime.gov.in, Sanchar Saathi / Chakshu). It is clearly labelled as education, not verified fraud detection.
+- **Digital Footprint Checker and Cyber Health Check:** prioritised checklists with weighted progress and a downloadable action plan.
+- **FileSafe preview:** calculates SHA-256 via Web Crypto and compares it against a published checksum.
+- **Catalogue:** search, filters by division, category and status, a comparison of up to 3 products, and a wishlist stored in the browser only. Filters are reflected in the URL so results can be shared.
+- **Newsletter:**
+  - subscribe forms on the homepage, Knowledge Hub, product pages, footer and the dedicated page
+  - topic preferences and a free/premium edition choice (premium is disabled until enabled in config)
+  - double opt-in confirmation, token-based unsubscribe and a preferences request
+  - a consent record sent with every subscription, and a newsletter archive
+- **Forms:** contact, support (pre-selects the product from `?product=`), product interest and membership interest. All have client-side validation, a honeypot field and honest "not connected" messages.
+- **Membership:** Free, Plus and Family plans. Pricing and status come from `assets/js/membership.js`, and no prices are invented.
 
 ---
 
-## Run locally
+## 2. Editable configuration (no HTML changes needed)
 
-All internal links are relative, so you can open `index.html` directly. A local server is recommended, though: it matches production, and camera access needs `localhost` or HTTPS.
+| File | What you edit |
+| --- | --- |
+| `assets/js/config.js` | All backend endpoints, newsletter settings, commerce switch and contact emails. **Public values only, no secrets.** |
+| `assets/js/products.js` | Product status, pricing, purchasability, SKU and inventory, hardware items, bundles. Status badges and prices update on every page at runtime. |
+| `assets/js/membership.js` | Membership plan status and pricing |
+| `assets/js/newsletter.js` (`ARCHIVE`) | Published newsletter issues |
+
+Pages also contain the build-time status text as a fallback for visitors without JavaScript. When you change a status permanently, update the visible HTML text too, or regenerate it. Search for `data-product-status="<id>"`.
+
+---
+
+## 3. Run locally
+
+All links are relative, so you can also open `index.html` directly. A local server is still recommended: camera access and Web Crypto need `localhost` or HTTPS.
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Then open <http://localhost:8080>. Any static server works, for example `npx serve .`.
+Then open <http://localhost:8080>.
 
 ---
 
-## Project structure
+## 4. Project structure
 
 ```
-pynek-pro/
-├── index.html, products.html, how-it-works.html, about.html, learn.html,
-│   contact.html, privacy-policy.html, terms.html, 404.html
-├── products/            linksafe.html, photosafe.html, cybercheck.html
-├── articles/            article-template.html + 8 sample articles
+├── *.html                      core pages (see table above)
+├── products/  hardware/  articles/
 ├── assets/
-│   ├── css/             variables.css (design tokens), style.css (base/layout),
-│   │                    components.css, responsive.css, animations.css
-│   ├── js/              config.js*, main.js, navigation.js, interactions.js,
-│   │                    linksafe.js, photosafe.js, cybercheck.js, forms.js
-│   ├── images/          og-image.png (social sharing image)
-│   ├── icons/           favicon.svg, PNG favicons/app icons
-│   └── fonts/           Inter + Plus Jakarta Sans (self-hosted, SIL OFL)
-├── favicon.ico, site.webmanifest, sitemap.xml, robots.txt
-├── _headers             security/cache headers (Netlify, Cloudflare Pages)
-├── .htaccess            security/cache headers (Apache)
+│   ├── css/  variables.css · style.css · components.css · products.css · responsive.css · animations.css
+│   ├── js/   config.js · main.js · navigation.js · interactions.js · newsletter.js · forms.js
+│   │         products.js · catalogue.js · membership.js
+│   │         linksafe.js · photosafe.js · cybercheck.js · scamcheck.js · checklist.js · filesafe.js
+│   ├── images/  og-image.png · products/*.svg · categories/*.svg
+│   ├── icons/   favicon + app icons
+│   └── fonts/   Inter, Plus Jakarta Sans (self-hosted, SIL OFL)
+├── docs/       BACKEND-INTEGRATION.md · QA-REPORT.md
+├── sitemap.xml · robots.txt · site.webmanifest · favicon.ico
+├── _headers (Netlify/Cloudflare) · .htaccess (Apache)
 └── README.md
 ```
 
-\* **Changes to the requested structure:**
+These are extensions to the brief's folder structure:
 
-- `assets/js/config.js` was added so backend endpoints live in one public, secret-free file.
-- `404.html`, `favicon.ico`, `site.webmanifest`, `_headers` and `.htaccess` were added for hosting.
-- Product and article illustrations are inline SVG, which avoids extra requests and layout shift, so `assets/images/` only holds the social image.
+- `config.js` centralises endpoints.
+- The tool scripts (`scamcheck.js`, `checklist.js`, `filesafe.js` and the existing ones) keep each tool modular.
+- `docs/` holds the integration and QA documents.
+- `learn.html` is replaced by `knowledge-hub.html`.
 
-Each page loads the shared scripts (`main.js`, `navigation.js`, `interactions.js`) plus only the tool script it needs. All scripts use `defer`.
+Scripts load with `defer`. Each page loads the shared core plus only the tool scripts it needs.
 
 ---
 
-## Before launch checklist
+## 5. Before launch checklist
 
-1. **Domain.** Pages use `https://pynekpro.com` for canonical URLs, Open Graph tags, structured data, `sitemap.xml` and `robots.txt`. If your domain is different, replace it everywhere:
+1. **Domain.** Canonical URLs, Open Graph tags, the sitemap and structured data use `https://pynekpro.com`. If your domain differs, run:
    ```bash
-   grep -rl "https://pynekpro.com" . | xargs sed -i 's#https://pynekpro.com#https://your-domain.example#g'
+   grep -rl "https://pynekpro.com" . --exclude-dir=.git | xargs sed -i 's#https://pynekpro.com#https://your-domain.example#g'
    ```
-2. **Email addresses.** `hello@pynekpro.com` and `privacy@pynekpro.com` appear in `contact.html`, `privacy-policy.html`, `terms.html` and `assets/js/config.js`. Make sure these mailboxes exist, or replace them.
-3. **Legal review.** Have qualified counsel review `privacy-policy.html` and `terms.html` before public launch. Update the "Last updated" date after any change.
-4. **Articles.** The 8 articles are original sample content and are marked as demonstration content on the page. After editorial review, remove the notice strip from each article and from `learn.html`.
-5. **Backends.** Connect the contact form, and optionally LinkSafe reputation checks (see below). If you connect a reputation provider, name it in the Privacy Policy first. The policy currently says no provider is connected.
-6. **HTTPS.** Serve the site over HTTPS. Live QR camera scanning requires it.
+2. **Mailboxes.** `hello@`, `support@` and `privacy@pynekpro.com` must exist, or be replaced in the HTML and `config.js`.
+3. **Legal review.** Have qualified counsel review `privacy-policy.html` and `terms.html`.
+4. **Statuses.** Confirm every product status in `products.js` reflects reality.
+5. **Articles.** The 16 articles are original sample content, marked "pending editorial review". After review, remove the notice strips.
+6. **Backends.** Connect the newsletter, forms and, optionally, the LinkSafe reputation check (see `docs/BACKEND-INTEGRATION.md`). Update the Privacy Policy to name any provider before enabling it.
+7. **Imagery.** Product images are abstract SVG illustrations. Replace them with real product photography once physical products exist.
+8. **HTTPS.** HTTPS is required for camera QR scanning and the FileSafe preview.
 
 ---
 
-## Deployment
+## 6. Deployment
 
-The site is fully static. Upload the repository contents (excluding `.git`) to any static host.
+The site is fully static: upload the repository contents, excluding `.git` and `docs/` if you prefer.
 
-- **Netlify / Cloudflare Pages.** Use the repository root as the publish directory, with no build command. `_headers` is applied automatically, and `404.html` is used for missing pages.
-- **Apache / cPanel hosting.** Upload the files. `.htaccess` adds HTTPS redirects, security headers, caching, compression and the 404 page.
-- **GitHub Pages.** This works, but GitHub Pages ignores `_headers` and `.htaccess`, so you can't set a CSP header there. Prefer a host that supports custom headers.
-- **nginx.** Translate the headers in `_headers`:
-  ```nginx
-  add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" always;
-  add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
-  add_header X-Content-Type-Options "nosniff" always;
-  add_header X-Frame-Options "DENY" always;
-  add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-  add_header Permissions-Policy "camera=(self), microphone=(), geolocation=(), payment=()" always;
-  error_page 404 /404.html;
-  location ~* \.(woff2)$ { expires 1y; add_header Cache-Control "public, immutable"; }
-  location ~* \.(css|js|png|svg|ico)$ { expires 7d; }
-  ```
-  Enable gzip or brotli for `text/html`, `text/css`, `application/javascript` and `image/svg+xml`.
+- **Netlify or Cloudflare Pages:** use the repository root as the publish directory, with no build command. `_headers` applies the security and cache headers.
+- **Apache or cPanel:** `.htaccess` sets the HTTPS redirect, CSP and security headers, caching, compression and the 404 page.
+- **nginx:** copy the headers from `_headers` into your `server` block and add `error_page 404 /404.html;`.
+- **GitHub Pages:** works, but can't set security headers. Prefer a host that can.
 
-**Caching note.** CSS and JS are cached for 7 days and are not fingerprinted. When you deploy changes, either keep this lifetime or add a version query string to asset URLs, for example `style.css?v=2`.
+**Content-Security-Policy.** The site uses no inline scripts and no inline style attributes, so it runs under a strict policy:
+
+```
+default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+```
+
+If your APIs live on another origin, add that origin to `connect-src`.
+
+**Caching.** CSS and JS are cached for 7 days and are not fingerprinted. After a deploy, either accept that delay or add `?v=N` to the asset URLs.
 
 ---
 
-## Connecting backend services
+## 7. Commerce and accounts: deliberately inactive
 
-Edit **`assets/js/config.js`**. It must never contain secrets. Endpoints should point at your own server or serverless functions, which hold any API keys.
-
-### Contact form: `contactEndpoint`
-
-- **Request:** `POST` with JSON `{ name, email, subject, message, consent: true, source: "website" }`
-- **Success:** any `2xx` response. Only then does the "message sent" confirmation appear.
-- **Failure:** non-`2xx`, optionally with `{ "error": "Readable message" }`. A `429` shows a rate-limit message.
-- **Server must:** validate and sanitise all fields again, rate-limit, check the `website` honeypot field (it should be empty) and email or store the message.
-
-While the endpoint is empty, the form validates input and then tells the visitor that the form isn't connected. **It never pretends to send.**
-
-### LinkSafe reputation: `linkReputationEndpoint`
-
-- **Request:** `POST` with JSON `{ url }`
-- **Response:** `{ "verdict": "no_known_threats" | "suspicious" | "malicious" | "unknown", "provider": "Name", "checkedAt": "ISO-8601", "details": ["optional strings"] }`
-- Responses with any other `verdict` are rejected, and the UI reports that no reputation result is available.
-- Your server should call a reputation provider (for example Google Safe Browsing or a similar service) with its own server-side key, rate-limit requests, and avoid logging full URLs longer than necessary.
-
-If an endpoint lives on a different origin, add that origin to `connect-src` in the CSP (`_headers` / `.htaccess`) and enable CORS on the server.
-
-These same JSON contracts are intended for future mobile apps, so web and mobile can share one service API.
+- There is **no cart, checkout, payment or account system**.
+- `PYNEK.commerce` (in `catalogue.js`) is an integration point that only appears when all of these are true: `config.commerce.enabled === true`, `cartEndpoint` is set, the product's `purchasable === true`, its status is `available`, and its price has a numeric amount.
+- Until then, product pages offer **"Get notified"** and **"Request information"** forms only.
+- See `docs/BACKEND-INTEGRATION.md` for the inventory, shipping, payments, orders, returns, accounts, subscriptions, activation and licence integration points.
 
 ---
 
-## Security
+## 8. Adding content
 
-- **No secrets** in frontend code. `config.js` holds public values only.
-- **Strict CSP.** There is no inline JavaScript or inline `style` attribute. JSON-LD blocks are non-executable. The site was crawled under the CSP above with zero violations.
-- **Safe DOM rendering.** All dynamic content is built with `createElement` and `textContent` (`PYNEK.el` in `main.js`). There is no `innerHTML` for untrusted data.
-- **Input validation.** URLs are limited to 2,048 characters and control characters are rejected. Images are type-checked and limited by size and pixel count. Contact fields have length and format rules.
-- **LinkSafe never opens links.** Results show a "defanged" address and are never rendered as clickable links.
-- **Private images.** Image data is never transmitted. PhotoSafe makes no network requests.
-- `Permissions-Policy` allows the camera on the same origin only, for QR scanning.
+**A new product.**
 
----
+1. Add it to `assets/js/products.js` with its status, category and price.
+2. Create its page from an existing product page.
+3. Add it to the navigation menus and footer.
+4. Add it to `sitemap.xml`.
 
-## Privacy claims and how they map to the code
+The catalogue picks it up automatically.
 
-| Claim on the site | Where it's implemented |
-| --- | --- |
-| PhotoSafe never uploads photos | `photosafe.js` uses only `File`, `Image`, `canvas`, `Blob` and object URLs. It makes no `fetch` or XHR calls. |
-| "Verified" metadata removal | `renderVerification()` re-runs `inspect()` on the output blob |
-| CyberCheck answers aren't stored or sent | `cybercheck.js` keeps answers in an in-memory object. It uses no storage APIs and no network calls. |
-| LinkSafe local analysis is on-device | `analyze()` is pure JS. Network access happens only in `runReputation()`, after a user click and only when an endpoint is configured. |
-| No cookies or third-party requests | No cookies are set, fonts are self-hosted, and there are no analytics |
+**A hardware SKU.**
 
-If you add analytics, cookies or new services, update `privacy-policy.html` and this table.
+- Add it to `hardwareItems` in `products.js` with manufacturer-verified specifications only.
+- Bundles stay `concept` until every item in them is in stock.
 
----
+**An article.**
 
-## Content: adding a Knowledge Hub article
+1. Copy `articles/article-template.html`.
+2. Add a card to `knowledge-hub.html` with `data-category` set to one of the 9 category keys and `data-search` set to keywords.
+3. Add the article to `sitemap.xml`.
 
-1. Copy `articles/article-template.html` to `articles/your-slug.html`, then update the `<title>`, meta description, canonical and Open Graph URLs, JSON-LD, breadcrumb, category badge, heading, body and related articles. Change `robots` to `index, follow`.
-2. Add a card to `learn.html` inside the article grid. Set `data-category` to one of `online-safety`, `link-qr-safety`, `photo-privacy`, `personal-cybersecurity`, `digital-privacy` or `scam-awareness`, and set `data-search` to keywords. Search and filter work automatically.
-3. Add the URL to `sitemap.xml`.
-
-Follow the editorial checklist in the template: original content, no invented statistics or testimonials, and honest limits.
+**A newsletter issue.** Add it to `ARCHIVE` in `newsletter.js`.
 
 ---
 
-## Extending the platform
+## 9. Security and privacy summary
 
-- **Future hardware catalogue.** Product cards use a generic `.product-card` component, and the grid is marked `data-catalogue="software"`. A future category can add a new section with `data-catalogue="hardware"` and reuse the same component. **No hardware products, inventory or checkout are included**, by design.
-- **Design tokens.** All colours, type, spacing, radii and motion live in `assets/css/variables.css` for reuse in other products, such as future mobile apps.
-- **Mobile apps.** The analysis engines are UI-independent and the service contracts are JSON, so mobile clients can reuse both. `site.webmanifest` provides installable web-app metadata.
+- No secrets in frontend code. All DOM output uses `textContent` and `createElement`; there is no `innerHTML` for untrusted data.
+- Inputs are validated: URL length and characters, image type, size and pixel count, a 1 GB file limit, form field rules, and the token format for newsletter links.
+- **Tools that process on the device:** PhotoSafe, CyberCheck, ScamCheck India, both checklists, the FileSafe preview, and LinkSafe's local analysis. None of them makes network requests with user content.
+- **What can go to servers:** only data the user submits through forms, plus the LinkSafe reputation check when it is connected and explicitly requested.
+- The wishlist is the only use of `localStorage`, and it is disclosed in the catalogue and the Privacy Policy. There are no cookies, analytics or third-party requests.
 
 ---
 
-## Browser support
+## 10. Browser support
 
 The site supports current Chrome, Edge, Firefox and Safari on desktop and mobile.
 
-- QR reading uses the `BarcodeDetector` API, which is available in Chromium on Android, ChromeOS and macOS. Other browsers get a clear message and the manual fallback.
-- PhotoSafe saves WebP only where the browser can encode it. Otherwise it tells the user and saves PNG.
-- HEIC/HEIF photos aren't decodable in most browsers. The tool explains how to export JPEG instead.
-- Motion is disabled under `prefers-reduced-motion`. Content is visible without JavaScript, and the tools show a `<noscript>` notice.
+- QR reading needs `BarcodeDetector` (Chromium on Android, macOS and ChromeOS). Other browsers get a clear explanation and an alternative.
+- WebP output depends on whether the browser can encode it. If it can't, PhotoSafe saves PNG instead and says so.
+- HEIC isn't decodable in most browsers, and PhotoSafe explains how to convert.
+- `prefers-reduced-motion` is respected. Content is visible without JavaScript, and the tools show a `<noscript>` notice.
 
----
-
-## Testing
-
-The site was checked with Playwright (Chromium) at desktop (1366×900) and mobile (390×844) sizes:
-
-- All 21 pages load with no console errors, failed requests, broken links or broken anchors, under the production CSP.
-- There is no horizontal overflow on mobile. Every page has exactly one `<h1>`, all images have alt text, and no IDs are duplicated.
-- **LinkSafe:** ordinary, lookalike, `@`-trick, IP, punycode, shortener, `javascript:` and invalid inputs all produce the expected findings. Official domains such as `accounts.google.com` are not flagged. With no endpoint, the result reads "Not connected". With a mocked endpoint, a valid verdict is displayed with its source, and an invalid verdict is rejected.
-- **PhotoSafe:** a JPEG with GPS EXIF (12.97°N, 77.59°E) is detected. The cleaned download contains no EXIF, which was confirmed independently with Pillow. PNG to WebP conversion also works.
-- **CyberCheck:** the full 16-question run produces a score, area bars and prioritised recommendations. Restart and summary download work.
-- **Contact form:** inline validation works. With no endpoint, it shows a "not connected" message. With a mocked endpoint, a server error is reported correctly, and success appears only on a `2xx` response.
-- **Interactions:** the mobile menu traps focus, closes on Escape and returns focus to the toggle. The FAQ accordion, article search and filter (with shareable URL state) and back-to-top button all work.
-
-Recommended before launch: test manually on a real iPhone (Safari) and Android phone, including camera QR scanning over HTTPS. Also run Lighthouse and an accessibility checker on the deployed URL.
-
----
-
-© PYNEK Technologies Pvt. Ltd. Fonts: Inter and Plus Jakarta Sans, SIL Open Font License 1.1 (see `assets/fonts/`).
+© PYNEK Technologies Pvt. Ltd.

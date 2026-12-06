@@ -10,11 +10,11 @@
   var nav = document.getElementById("primary-nav");
   if (!header || !toggle || !nav) return;
 
-  var mq = window.matchMedia("(max-width: 960px)");
+  var mq = window.matchMedia("(max-width: 1180px)");
   var lastFocus = null;
 
   function focusables() {
-    return Array.prototype.slice.call(nav.querySelectorAll("a[href], button:not([disabled])"));
+    return Array.prototype.slice.call(nav.querySelectorAll("a[href], button:not([disabled])")).filter(function (n) { return n.offsetParent !== null; });
   }
 
   function setInert(isMobileClosed) {
@@ -41,6 +41,7 @@
     document.body.classList.remove("nav-open");
     setInert(mq.matches);
     if (returnFocus && lastFocus) toggle.focus();
+    if (typeof closeMenus === "function") closeMenus();
   }
 
   toggle.addEventListener("click", function () {
@@ -84,6 +85,54 @@
   if (mq.addEventListener) mq.addEventListener("change", onBreakpoint);
   else if (mq.addListener) mq.addListener(onBreakpoint);
   onBreakpoint();
+
+  // ---- Dropdown menus (Products, Hardware) ----
+  var menuToggles = Array.prototype.slice.call(nav.querySelectorAll("[data-menu-toggle]"));
+  function closeMenus(except) {
+    menuToggles.forEach(function (btn) {
+      if (btn === except) return;
+      btn.setAttribute("aria-expanded", "false");
+      var m = document.getElementById(btn.getAttribute("aria-controls"));
+      if (m) m.hidden = true;
+    });
+  }
+  menuToggles.forEach(function (btn) {
+    var menu = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!menu) return;
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = btn.getAttribute("aria-expanded") === "true";
+      closeMenus(btn);
+      btn.setAttribute("aria-expanded", String(!open));
+      menu.hidden = open;
+    });
+    menu.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !mq.matches) {
+        e.stopPropagation();
+        closeMenus();
+        btn.focus();
+      }
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (!mq.matches && !e.target.closest(".nav-item")) closeMenus();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !mq.matches && menuToggles.some(function (b) { return b.getAttribute("aria-expanded") === "true"; })) {
+      var openBtn = menuToggles.filter(function (b) { return b.getAttribute("aria-expanded") === "true"; })[0];
+      closeMenus();
+      if (openBtn) openBtn.focus();
+    }
+  });
+  // Close a desktop dropdown when focus leaves it.
+  nav.addEventListener("focusout", function (e) {
+    if (mq.matches) return;
+    var item = e.target.closest(".nav-item");
+    if (item && (!e.relatedTarget || !item.contains(e.relatedTarget))) {
+      var btn = item.querySelector("[data-menu-toggle]");
+      if (btn && btn.getAttribute("aria-expanded") === "true") closeMenus();
+    }
+  });
 
   // Header shadow once the page scrolls.
   var ticking = false;

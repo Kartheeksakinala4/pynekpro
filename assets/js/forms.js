@@ -1,197 +1,150 @@
 /**
- * PYNEK Pro — Contact form
- * Client-side validation with accessible inline errors. Submits JSON to
- * PYNEK_CONFIG.contactEndpoint. Success is shown ONLY when the server
- * confirms it; when no endpoint is configured the visitor is told plainly
- * and offered an email alternative. No submission is ever simulated.
+ * PYNEK Pro — Generic forms (contact, support, product interest, membership interest)
+ * ---------------------------------------------------------------------------
+ * Usage: <form data-pynek-form data-endpoint-key="contactEndpoint" data-form-name="contact">
+ * Validation is driven by native attributes (required, minlength, maxlength,
+ * type="email") plus data-label for readable messages. On submit the form's
+ * fields are sent as JSON to PYNEK_CONFIG[endpointKey].
+ *
+ * Success is shown ONLY when the server responds with 2xx. If the endpoint is
+ * not configured, visitors are told plainly that nothing was sent.
  */
 (function () {
   "use strict";
 
-  var form = document.querySelector("[data-contact-form]");
-  if (!form || !window.PYNEK) return;
+  var forms = document.querySelectorAll("[data-pynek-form]");
+  if (!forms.length || !window.PYNEK) return;
 
   var P = window.PYNEK;
-  var el = P.el;
-  var icon = P.icon;
-  var statusBox = document.getElementById("contact-status");
-  var submitBtn = form.querySelector('[type="submit"]');
-  var submitLabel = submitBtn ? submitBtn.textContent.trim() : "Send message";
-
   var EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
 
-  var RULES = {
-    name: function (v) {
-      if (!v) return "Please enter your full name.";
-      if (v.length < 2) return "Your name should be at least 2 characters.";
-      if (v.length > 100) return "Please keep your name under 100 characters.";
-      if (/[<>{}]/.test(v)) return "Please remove special characters such as < > { } from your name.";
-      return "";
-    },
-    email: function (v) {
-      if (!v) return "Please enter your email address so we can reply.";
-      if (v.length > 254 || !EMAIL_RE.test(v)) return "Please enter a valid email address, for example name@example.com.";
-      return "";
-    },
-    subject: function (v) {
-      if (!v) return "Please add a subject.";
-      if (v.length < 3) return "Your subject should be at least 3 characters.";
-      if (v.length > 150) return "Please keep the subject under 150 characters.";
-      return "";
-    },
-    message: function (v) {
-      if (!v) return "Please write a message.";
-      if (v.length < 20) return "Please give us a little more detail (at least 20 characters).";
-      if (v.length > 5000) return "Please keep your message under 5,000 characters.";
-      return "";
-    },
-    consent: function (v, field) {
-      return field.checked ? "" : "Please confirm you've read how we'll use your information.";
-    }
-  };
+  // Pre-select options from the URL, e.g. support.html?product=linksafe
+  var params = new URLSearchParams(window.location.search);
 
-  function fieldValue(name) {
-    var field = form.elements[name];
-    if (!field) return "";
-    return field.type === "checkbox" ? field.checked : String(field.value || "").trim();
-  }
+  Array.prototype.forEach.call(forms, function (form) {
+    var endpointKey = form.getAttribute("data-endpoint-key");
+    var formName = form.getAttribute("data-form-name") || "form";
+    var statusBox = form.querySelector("[data-form-status]");
+    var submitBtn = form.querySelector('[type="submit"]');
+    var submitLabel = submitBtn ? submitBtn.textContent.trim() : "Send";
+    var successTitle = form.getAttribute("data-success-title") || "Thank you — we've received your message.";
+    var successText = form.getAttribute("data-success-text") || "We'll reply as soon as we can.";
+    var fallbackEmail = P.config()[form.getAttribute("data-fallback-email") || "contactEmail"];
 
-  function setError(name, message) {
-    var field = form.elements[name];
-    var error = document.getElementById(name + "-error");
-    if (!field || !error) return;
-    error.textContent = message;
-    if (message) field.setAttribute("aria-invalid", "true");
-    else field.removeAttribute("aria-invalid");
-  }
-
-  function validateField(name) {
-    var field = form.elements[name];
-    var message = RULES[name](fieldValue(name), field);
-    setError(name, message);
-    return message;
-  }
-
-  function validateAll() {
-    var errors = [];
-    Object.keys(RULES).forEach(function (name) {
-      var message = validateField(name);
-      if (message) errors.push({ name: name, message: message });
+    var fields = Array.prototype.filter.call(form.elements, function (f) {
+      return f.name && f.name !== "website" && f.type !== "submit" && f.type !== "button";
     });
-    return errors;
-  }
 
-  function showStatus(kind, title, text, extra) {
-    P.clear(statusBox);
-    if (!kind) return;
-    var cls = { ok: "callout--ok", error: "callout--risk", warn: "callout--warn" }[kind];
-    var ic = { ok: "check-circle", error: "alert-triangle", warn: "alert-circle" }[kind];
-    var body = [el("p", null, [el("strong", { text: title + " " }), text])];
-    if (extra) body.push(extra);
-    var box = el("div", { className: "callout " + cls, tabindex: "-1" }, [icon(ic), el("div", null, body)]);
-    statusBox.appendChild(box);
-    box.focus();
-  }
-
-  function emailLink() {
-    var addr = P.config().contactEmail;
-    if (!addr) return null;
-    return el("p", null, ["You can email us directly at ", el("a", { href: "mailto:" + addr, text: addr }), "."]);
-  }
-
-  // Live validation once a field has been touched.
-  Object.keys(RULES).forEach(function (name) {
-    var field = form.elements[name];
-    if (!field) return;
-    field.addEventListener("blur", function () {
-      if (field.type !== "checkbox" && !String(field.value).trim() && !field.hasAttribute("aria-invalid")) return;
-      validateField(name);
+    fields.forEach(function (field) {
+      var preset = params.get(field.name);
+      if (preset && field.tagName === "SELECT") {
+        var exists = Array.prototype.some.call(field.options, function (o) { return o.value === preset; });
+        if (exists) field.value = preset;
+      }
     });
-    field.addEventListener(field.type === "checkbox" ? "change" : "input", function () {
-      if (field.getAttribute("aria-invalid") === "true") validateField(name);
+
+    function labelFor(field) {
+      return field.getAttribute("data-label") || (field.labels && field.labels[0] ? field.labels[0].textContent.trim() : "This field");
+    }
+
+    function validateField(field) {
+      var v = field.type === "checkbox" ? field.checked : String(field.value || "").trim();
+      var label = labelFor(field);
+      var msg = "";
+      if (field.type === "checkbox") {
+        if (field.required && !v) msg = field.getAttribute("data-message") || "Please tick this box to continue.";
+      } else if (field.required && !v) {
+        msg = field.tagName === "SELECT" ? "Please choose " + label.toLowerCase() + "." : "Please enter " + label.toLowerCase() + ".";
+      } else if (v) {
+        var min = parseInt(field.getAttribute("minlength") || "0", 10);
+        var max = parseInt(field.getAttribute("maxlength") || "0", 10);
+        if (field.type === "email" && (v.length > 254 || !EMAIL_RE.test(v))) msg = "Please enter a valid email address, for example name@example.com.";
+        else if (min && v.length < min) msg = label + " should be at least " + min + " characters.";
+        else if (max && v.length > max) msg = label + " should be under " + max + " characters.";
+        else if (field.hasAttribute("data-no-markup") && /[<>{}]/.test(v)) msg = "Please remove special characters such as < > { }.";
+      }
+      var error = document.getElementById(field.id + "-error");
+      if (error) error.textContent = msg;
+      if (msg) field.setAttribute("aria-invalid", "true");
+      else field.removeAttribute("aria-invalid");
+      return msg;
+    }
+
+    fields.forEach(function (field) {
+      field.addEventListener("blur", function () {
+        if (field.type !== "checkbox" && !String(field.value).trim() && !field.hasAttribute("aria-invalid")) return;
+        validateField(field);
+      });
+      field.addEventListener(field.type === "checkbox" || field.tagName === "SELECT" ? "change" : "input", function () {
+        if (field.getAttribute("aria-invalid") === "true") validateField(field);
+      });
     });
-  });
 
-  // Character counter for the message
-  var counter = document.getElementById("message-count");
-  if (counter && form.elements.message) {
-    var update = function () { counter.textContent = form.elements.message.value.length + " / 5000"; };
-    form.elements.message.addEventListener("input", update);
-    update();
-  }
+    var counter = form.querySelector("[data-char-count]");
+    var counted = counter ? form.elements[counter.getAttribute("data-char-count")] : null;
+    function updateCount() { if (counter && counted) counter.textContent = counted.value.length + " / " + (counted.getAttribute("maxlength") || "∞"); }
+    if (counted) { counted.addEventListener("input", updateCount); updateCount(); }
 
-  function setBusy(busy) {
-    if (!submitBtn) return;
-    submitBtn.disabled = busy;
-    P.clear(submitBtn);
-    if (busy) {
-      submitBtn.appendChild(el("span", { className: "spinner", "aria-hidden": "true" }));
-      submitBtn.appendChild(document.createTextNode(" Sending…"));
-    } else {
-      submitBtn.appendChild(document.createTextNode(submitLabel));
-    }
-  }
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    showStatus(null);
-
-    var errors = validateAll();
-    if (errors.length) {
-      var first = form.elements[errors[0].name];
-      showStatus("error", "Please check the form.", errors.length === 1 ? "One field needs your attention." : errors.length + " fields need your attention.");
-      if (first) first.focus();
-      return;
+    function setBusy(busy) {
+      if (!submitBtn) return;
+      submitBtn.disabled = busy;
+      P.clear(submitBtn);
+      if (busy) {
+        submitBtn.appendChild(P.el("span", { className: "spinner", "aria-hidden": "true" }));
+        submitBtn.appendChild(document.createTextNode(" Sending…"));
+      } else {
+        submitBtn.appendChild(document.createTextNode(submitLabel));
+      }
     }
 
-    // Honeypot: real visitors never fill this hidden field.
-    if (form.elements.website && form.elements.website.value) {
-      showStatus("error", "We couldn't send your message.", "Please try again or email us instead.", emailLink());
-      return;
-    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      P.showStatus(statusBox, null);
 
-    var endpoint = (P.config().contactEndpoint || "").trim();
-    if (!endpoint) {
-      showStatus("warn", "Our contact form isn't connected yet.", "Your message has not been sent, and nothing you typed has left this page.", emailLink());
-      return;
-    }
-
-    var payload = {
-      name: fieldValue("name"),
-      email: fieldValue("email"),
-      subject: fieldValue("subject"),
-      message: fieldValue("message"),
-      consent: true,
-      source: "website"
-    };
-
-    setBusy(true);
-    P.fetchWithTimeout(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload),
-      credentials: "same-origin"
-    }, P.config().requestTimeoutMs).then(function (res) {
-      if (res.ok) {
-        form.reset();
-        if (counter) counter.textContent = "0 / 5000";
-        showStatus("ok", "Thank you — your message has been sent.", "We'll reply to " + payload.email + " as soon as we can.");
+      var errors = fields.map(validateField).filter(Boolean);
+      if (errors.length) {
+        var first = fields.filter(function (f) { return f.getAttribute("aria-invalid") === "true"; })[0];
+        P.showStatus(statusBox, "error", "Please check the form.", errors.length === 1 ? "One field needs your attention." : errors.length + " fields need your attention.", null, false);
+        if (first) first.focus();
         return;
       }
-      return res.json().catch(function () { return {}; }).then(function (data) {
-        var serverMsg = data && typeof data.error === "string" ? data.error.slice(0, 200) : "";
-        var text = res.status === 429
-          ? "You've sent several messages in a short time. Please wait a few minutes and try again."
-          : serverMsg || "Something went wrong on our side. Please try again in a moment.";
-        showStatus("error", "Your message wasn't sent.", text, emailLink());
+
+      var honeypot = form.elements.website;
+      if (honeypot && honeypot.value) {
+        P.showStatus(statusBox, "error", "We couldn't send this.", "Please try again later.");
+        return;
+      }
+
+      var endpoint = (P.config()[endpointKey] || "").trim();
+      if (!endpoint) {
+        P.showStatus(statusBox, "warn", "This form isn't connected yet.", "Nothing was sent, and what you typed hasn't left this page.",
+          P.mailtoParagraph("You can email us directly at", fallbackEmail));
+        return;
+      }
+
+      var payload = { form: formName, page: window.location.pathname, submittedAt: new Date().toISOString() };
+      fields.forEach(function (f) {
+        payload[f.name] = f.type === "checkbox" ? f.checked : String(f.value || "").trim();
       });
-    }).catch(function (err) {
-      var timedOut = err && err.name === "AbortError";
-      showStatus("error", "Your message wasn't sent.", timedOut
-        ? "The request took too long. Please check your connection and try again."
-        : "We couldn't reach our server. Please check your connection and try again.", emailLink());
-    }).finally(function () {
-      setBusy(false);
+      var consentText = form.querySelector("[data-consent-text]");
+      if (consentText) payload.consentText = consentText.textContent.replace(/\s+/g, " ").trim();
+
+      setBusy(true);
+      P.postJSON(endpoint, payload).then(function (r) {
+        if (r.ok) {
+          form.reset();
+          updateCount();
+          P.showStatus(statusBox, "ok", successTitle, successText);
+          return;
+        }
+        var serverMsg = typeof r.data.error === "string" ? r.data.error.slice(0, 200) : "";
+        var text = r.status === 429 ? "You've sent several requests in a short time. Please wait a few minutes and try again." : serverMsg || "Something went wrong on our side. Please try again in a moment.";
+        P.showStatus(statusBox, "error", "Not sent.", text, P.mailtoParagraph("You can also email us at", fallbackEmail));
+      }).catch(function (err) {
+        var timedOut = err && err.name === "AbortError";
+        P.showStatus(statusBox, "error", "Not sent.", timedOut ? "The request took too long. Please check your connection and try again." : "We couldn't reach our server. Please check your connection and try again.",
+          P.mailtoParagraph("You can also email us at", fallbackEmail));
+      }).finally(function () { setBusy(false); });
     });
   });
 })();
