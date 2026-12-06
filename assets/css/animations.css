@@ -1,0 +1,56 @@
+/* ==========================================================================
+   PYNEK Pro — Motion
+   Animations are progressive enhancements. Content is fully visible without
+   JavaScript, and all motion is disabled for users who prefer reduced motion.
+   ========================================================================== */
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes dash { to { stroke-dashoffset: -40; } }
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Scroll reveal — JS only marks elements that start below the fold as pending,
+   so above-the-fold content never flashes and no-JS users see everything. */
+[data-reveal].is-pending {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal].is-pending.is-revealed { opacity: 1; transform: none; }
+
+/* Hero illustration */
+.float-a { animation: float 6s ease-in-out infinite; }
+.float-b { animation: float 7s ease-in-out infinite 0.8s; }
+.float-c { animation: float 8s ease-in-out infinite 1.6s; }
+.float-d { animation: float 6.5s ease-in-out infinite 2.2s; }
+.pulse { transform-origin: center; transform-box: fill-box; animation: pulse-ring 2.8s ease-out infinite; }
+.flow-line { stroke-dasharray: 4 8; animation: dash 2.4s linear infinite; }
+
+.fade-in { animation: fade-in-up var(--dur-slow) var(--ease-out) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal].is-pending { opacity: 1; transform: none; }
+  .spinner { animation-duration: 1.2s !important; animation-iteration-count: infinite !important; }
+}

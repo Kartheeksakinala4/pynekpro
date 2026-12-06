@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhotoSafe — Remove Photo Metadata &amp; Location Privately | PYNEK Pro</title>
+  <meta name="description" content="Remove hidden metadata like GPS location, date and device details from your photos before sharing. PhotoSafe works in your browser — photos are never uploaded.">
+  <link rel="canonical" href="https://pynekpro.com/products/photosafe.html">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#071230">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PYNEK Pro">
+  <meta property="og:title" content="PhotoSafe — Remove Photo Metadata &amp; Location Privately | PYNEK Pro">
+  <meta property="og:description" content="Remove hidden metadata like GPS location, date and device details from your photos before sharing. PhotoSafe works in your browser — photos are never uploaded.">
+  <meta property="og:url" content="https://pynekpro.com/products/photosafe.html">
+  <meta property="og:image" content="https://pynekpro.com/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PYNEK Pro — Your Digital Life. Better Protected.">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PhotoSafe — Remove Photo Metadata &amp; Location Privately | PYNEK Pro">
+  <meta name="twitter:description" content="Remove hidden metadata like GPS location, date and device details from your photos before sharing. PhotoSafe works in your browser — photos are never uploaded.">
+  <meta name="twitter:image" content="https://pynekpro.com/assets/images/og-image.png">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preload" href="../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script src="../assets/js/interactions.js" defer></script>
+  <script src="../assets/js/photosafe.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pynekpro.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://pynekpro.com/products.html"},{"@type":"ListItem","position":3,"name":"PhotoSafe","item":"https://pynekpro.com/products/photosafe.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PhotoSafe by PYNEK Pro","url":"https://pynekpro.com/products/photosafe.html","applicationCategory":"SecurityApplication","operatingSystem":"Any (modern web browser)","browserRequirements":"Requires JavaScript and a modern web browser","description":"Protect your photo privacy by removing hidden metadata before sharing images.","featureList":"Photo metadata inspection, metadata removal by re-encoding, verified output, on-device processing","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"PYNEK Technologies Pvt. Ltd."}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is photo metadata?","acceptedAnswer":{"@type":"Answer","text":"Metadata is hidden information saved inside an image file. Photos from phones and cameras often include the date and time, the device model and sometimes precise GPS location. Common formats include EXIF, XMP and IPTC."}},{"@type":"Question","name":"How does PhotoSafe remove metadata?","acceptedAnswer":{"@type":"Answer","text":"PhotoSafe draws your photo onto a blank canvas in your browser and saves a completely new image from the visible pixels. Hidden sections such as EXIF, GPS and XMP aren't copied. PhotoSafe then inspects the new file to verify that the metadata sections it checks for are gone. A standard sRGB colour profile added by your browser is not personal data and is reported separately."}},{"@type":"Question","name":"Is my photo uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. PhotoSafe works entirely within your browser on your device. Your photo is not uploaded to PYNEK Pro or anyone else, and it is cleared from the page when you reset or leave."}},{"@type":"Question","name":"Which image formats are supported?","acceptedAnswer":{"@type":"Answer","text":"JPEG, PNG and WebP, up to 30 MB and 40 megapixels. HEIC/HEIF photos (common on iPhones) aren't supported by most browsers — set your iPhone camera to \"Most Compatible\" or share the photo as a JPEG first. Animated images will be saved as a single still frame."}},{"@type":"Question","name":"Will the photo lose quality?","acceptedAnswer":{"@type":"Answer","text":"PNG output is lossless. JPEG and WebP are re-compressed: PhotoSafe defaults to 92% quality, which is visually indistinguishable for most photos, and you can raise it to 100%. The image keeps its original dimensions."}},{"@type":"Question","name":"Are colours affected?","acceptedAnswer":{"@type":"Answer","text":"The original embedded colour profile is not carried over (some browsers add a standard, non-personal sRGB profile instead). Most phone photos look the same, but images from professional cameras that use wide-gamut colour profiles may look slightly different. Keep your original if exact colour matters."}},{"@type":"Question","name":"Does PhotoSafe remove everything that could identify me?","acceptedAnswer":{"@type":"Answer","text":"PhotoSafe removes hidden metadata and verifies the types it checks for. It can't change what is visible in the photo — faces, house numbers, vehicle plates, documents or screens in the background. Always look at the picture itself before sharing."}}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="PYNEK Pro home">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="logo-grad-h" x1="6" y1="3" x2="34" y2="37" gradientUnits="userSpaceOnUse"><stop stop-color="#2F6BFF"/><stop offset="1" stop-color="#14C4E3"/></linearGradient></defs><path d="M20 2.5l14 5.1v10.6c0 8.9-5.9 16.3-14 19.3C11.9 34.5 6 27.1 6 18.2V7.6L20 2.5z" fill="url(#logo-grad-h)"/><path d="M15.5 28V12.5h6.2a5.2 5.2 0 0 1 0 10.4h-6.2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21.7" cy="17.7" r="1.7" fill="#fff"/></svg>
+        <span class="brand__text">PYNEK <span>Pro</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../products.html" aria-current="page">Products</a></li>
+          <li><a class="nav-link" href="../how-it-works.html">How It Works</a></li>
+          <li><a class="nav-link" href="../learn.html">Learn</a></li>
+          <li><a class="nav-link" href="../about.html">About</a></li>
+          <li><a class="nav-link" href="../contact.html">Contact</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm" href="../products.html">Explore Products</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="container split">
+        <div>
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../products.html">Products</a></li><li><span aria-current="page">PhotoSafe</span></li></ol></nav>
+          <span class="eyebrow">Photo Privacy</span>
+          <h1>Share Photos, Not Your Location</h1>
+          <p>Protect your photo privacy by removing hidden metadata before sharing images. PhotoSafe works entirely on your device — your photos are never uploaded.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="#try">Get Started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--ghost-light btn--lg" href="#how">How PhotoSafe works</a>
+          </div>
+        </div>
+        <div class="page-hero__visual"><svg viewBox="0 0 480 380" role="img" aria-labelledby="photosafe-hero-t">
+  <title id="photosafe-hero-t">PhotoSafe removes hidden location, camera and date details from a photo</title>
+  <defs>
+    <linearGradient id="photosafe-hero-g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2F6BFF"/><stop offset="1" stop-color="#14C4E3"/></linearGradient>
+    <linearGradient id="photosafe-hero-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5A8BFF"/><stop offset="1" stop-color="#3FD8F0"/></linearGradient>
+    <filter id="photosafe-hero-s" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#020617" flood-opacity="0.4"/></filter>
+  </defs>
+  <circle cx="240" cy="190" r="170" fill="#14C4E3" fill-opacity="0.1"/>
+  <g filter="url(#photosafe-hero-s)">
+    <rect x="70" y="60" width="230" height="250" rx="22" fill="#FFFFFF"/>
+    <rect x="86" y="76" width="198" height="160" rx="14" fill="url(#photosafe-hero-sky)"/>
+    <circle cx="246" cy="110" r="15" fill="#FFFFFF" fill-opacity="0.9"/>
+    <path d="M86 210 l58 -60 l44 40 l28 -24 l68 58 v12 a14 14 0 0 1 -14 14 H100 a14 14 0 0 1 -14 -14 z" fill="#13265C" fill-opacity="0.6"/>
+    <rect x="86" y="252" width="120" height="12" rx="6" fill="#DFE4EE"/>
+    <rect x="86" y="274" width="80" height="10" rx="5" fill="#EEF1F6"/>
+  </g>
+  <g class="float-a" filter="url(#photosafe-hero-s)">
+    <rect x="300" y="78" width="132" height="44" rx="22" fill="#FFFFFF"/>
+    <path d="M325 110s-9-8-9-14a9 9 0 0 1 18 0c0 6-9 14-9 14z" fill="none" stroke="#C2333B" stroke-width="2.5"/>
+    <rect x="344" y="94" width="70" height="10" rx="5" fill="#FDE4E5"/>
+    <path d="M308 100 h118" stroke="#C2333B" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g class="float-b" filter="url(#photosafe-hero-s)">
+    <rect x="318" y="140" width="132" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.92"/>
+    <rect x="334" y="153" width="20" height="16" rx="3" fill="none" stroke="#4F5A74" stroke-width="2.5"/><circle cx="344" cy="161" r="3.5" fill="#4F5A74"/>
+    <rect x="364" y="156" width="70" height="10" rx="5" fill="#DFE4EE"/>
+    <path d="M326 162 h118" stroke="#4F5A74" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g class="float-c" filter="url(#photosafe-hero-s)">
+    <rect x="300" y="202" width="132" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.85"/>
+    <circle cx="324" cy="224" r="9" fill="none" stroke="#4F5A74" stroke-width="2.5"/><path d="M324 219 v5 l3 2" stroke="#4F5A74" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <rect x="344" y="219" width="70" height="10" rx="5" fill="#DFE4EE"/>
+    <path d="M308 224 h118" stroke="#4F5A74" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#photosafe-hero-s)">
+    <circle cx="290" cy="300" r="40" fill="url(#photosafe-hero-g)"/>
+    <path d="M290 276 l20 8 v14 c0 12 -8 21 -20 25 c-12 -4 -20 -13 -20 -25 v-14 z" fill="#FFFFFF"/>
+    <path d="M281 300 l6 6 l12 -12" fill="none" stroke="#2F6BFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="try" aria-labelledby="try-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Try PhotoSafe</span>
+          <h2 id="try-title">Clean a Photo in Your Browser</h2>
+          <p>Supported formats: JPEG, PNG and WebP · up to 30 MB and 40 megapixels.</p>
+        </div>
+
+        <div class="tool" data-photosafe>
+          <div class="tool__header">
+            <h3 class="tool__title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg> PhotoSafe</h3>
+            <span class="badge badge--ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Processed on your device</span>
+          </div>
+          <div class="tool__body">
+            <div class="dropzone" id="ps-dropzone">
+              <svg class="dropzone__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+              <strong>Choose a photo to inspect and clean</strong>
+              <p>or drag and drop it here</p>
+              <button class="btn btn--primary" type="button" id="ps-choose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg> Select image</button>
+              <input class="visually-hidden" type="file" id="ps-file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" aria-label="Select an image file">
+              <p class="hint">JPEG, PNG or WebP. HEIC isn't supported by most browsers.</p>
+            </div>
+
+            <div id="ps-status" class="mt-6" aria-live="polite"></div>
+
+            <div id="ps-workspace" hidden>
+              <div class="compare mt-6">
+                <figure>
+                  <div class="compare__frame">
+                    <img id="ps-original" alt="" hidden>
+                    <p class="compare__placeholder" id="ps-original-placeholder">Original preview</p>
+                  </div>
+                  <figcaption>1. Original <span id="ps-original-meta"></span></figcaption>
+                </figure>
+                <figure>
+                  <div class="compare__frame">
+                    <img id="ps-processed" alt="" hidden>
+                    <p class="compare__placeholder" id="ps-processed-placeholder">Your cleaned photo will appear here</p>
+                  </div>
+                  <figcaption>2. Cleaned <span id="ps-processed-meta"></span></figcaption>
+                </figure>
+              </div>
+
+              <div class="grid grid--2 mt-8">
+                <div class="panel" id="ps-report" aria-live="polite"></div>
+                <div class="panel panel--muted">
+                  <h3 class="tool__title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg> Output settings</h3>
+                  <div class="field mt-6">
+                    <label for="ps-format">Save as</label>
+                    <select class="select" id="ps-format">
+                      <option value="image/jpeg">JPEG — best for photos</option>
+                      <option value="image/png">PNG — lossless, larger files</option>
+                      <option value="image/webp">WebP — smaller files</option>
+                    </select>
+                  </div>
+                  <div class="field mt-6" id="ps-quality-field">
+                    <label for="ps-quality">Image quality</label>
+                    <div class="range-row">
+                      <input class="range" type="range" id="ps-quality" min="0.8" max="1" step="0.01" value="0.92" aria-describedby="ps-quality-hint">
+                      <output id="ps-quality-out" for="ps-quality">92%</output>
+                    </div>
+                    <p class="hint" id="ps-quality-hint">92% keeps photos visually identical for most uses. Higher values produce larger files.</p>
+                  </div>
+                  <div class="btn-row mt-6">
+                    <button class="btn btn--primary" type="button" id="ps-process" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5.5c0 4.3-2.9 8.2-7 9.5-4.1-1.3-7-5.2-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg> Remove metadata</button>
+                    <a class="btn btn--secondary" id="ps-download" href="#" download hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg> Download cleaned photo</a>
+                  </div>
+                  <div id="ps-verify" class="mt-6" aria-live="polite"></div>
+                  <div class="btn-row mt-6">
+                    <button class="btn btn--text" type="button" id="ps-reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg> Start over with another photo</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="visually-hidden" id="ps-live" aria-live="polite"></p>
+          </div>
+          <div class="tool__footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Your photo stays on this device. PhotoSafe doesn't upload, store or share images, and clears them when you start over or leave the page.</span></div>
+        </div>
+        <noscript><div class="callout callout--warn mt-6"><p>PhotoSafe needs JavaScript to process images in your browser. Please enable JavaScript.</p></div></noscript>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="problem-title">
+      <div class="container">
+        <div class="grid grid--2">
+          <div class="ps-card ps-card--problem" data-reveal>
+            <span class="eyebrow">The problem</span>
+            <h2 id="problem-title" class="h3-size">Photos can say more than you meant</h2>
+            <p>Many phones save the exact location, date and device details inside every photo. When you share the original file, that hidden information can travel with it.</p>
+            <ul class="checklist checklist--x">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>GPS coordinates can point to your home</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>Device and date details build a picture of your routine</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>You can't see metadata just by looking at a photo</span></li>
+            </ul>
+          </div>
+          <div class="ps-card ps-card--solution" data-reveal data-reveal-delay="100">
+            <span class="eyebrow">The solution</span>
+            <h2 class="h3-size">See it, remove it, verify it</h2>
+            <p>PhotoSafe shows the hidden details it finds, creates a clean copy from the visible pixels only, and re-checks the result before you download it.</p>
+            <ul class="checklist">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span>Everything happens on your device</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span>Keeps original dimensions and high visual quality</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span>Verification you can trust — no blanket promises</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="cap-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Key capabilities</span>
+          <h2 id="cap-title">What It Does</h2>
+        </div>
+        <div class="grid grid--3">
+          <div class="card feature" data-reveal data-reveal-delay="0">
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+            <h3>Upload photographs</h3>
+            <p>Select or drag in a JPEG, PNG or WebP photo. Nothing is sent over the internet.</p>
+          </div>
+          <div class="card feature" data-reveal data-reveal-delay="80">
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+            <h3>Inspect metadata</h3>
+            <p>See GPS location, date taken, camera model, software and other readable fields, plus which metadata sections exist.</p>
+          </div>
+          <div class="card feature" data-reveal data-reveal-delay="160">
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span>
+            <h3>Remove by re-encoding</h3>
+            <p>The photo is redrawn from its visible pixels and saved as a new file, leaving hidden sections behind.</p>
+          </div>
+          <div class="card feature" data-reveal data-reveal-delay="0">
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5.5c0 4.3-2.9 8.2-7 9.5-4.1-1.3-7-5.2-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <h3>Verify the result</h3>
+            <p>The cleaned file is inspected again. You'll only see a "verified" message if no checked metadata remains.</p>
+          </div>
+          <div class="card feature" data-reveal data-reveal-delay="80">
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+            <h3>Download instantly</h3>
+            <p>Save the cleaned copy with a clear file name. Your original is never changed.</p>
+          </div>
+          <div class="card feature" data-reveal data-reveal-delay="160">
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
+            <h3>Honest limits</h3>
+            <p>Clear guidance on formats, colour profiles and what metadata removal can't hide.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">How it works</span>
+          <h2 id="how-title">Using PhotoSafe</h2>
+        </div>
+        <ol class="steps">
+          <li data-reveal data-reveal-delay="0"><div class="step"><h3>Select a photo</h3><p>Choose an image from your device. PhotoSafe previews it and lists any hidden details it finds.</p></div></li>
+          <li data-reveal data-reveal-delay="100"><div class="step"><h3>Remove metadata</h3><p>PhotoSafe redraws the image and re-encodes it at high quality, then verifies the new file.</p></div></li>
+          <li data-reveal data-reveal-delay="200"><div class="step"><h3>Compare and download</h3><p>Preview the cleaned photo side by side, then download it and share with confidence.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="meaning-title">
+      <div class="container split split--top">
+        <div data-reveal>
+          <span class="eyebrow">Explained</span>
+          <h2 id="meaning-title">What Metadata Removal Means</h2>
+          <p>Metadata removal creates a new image file that contains your photo's visible pixels but not the hidden information stored alongside them.</p>
+          <p>PhotoSafe checks the new file for EXIF (including GPS), XMP, IPTC, text notes and comments. It only reports success when those sections are verified as absent.</p>
+        </div>
+        <div class="stack" data-reveal data-reveal-delay="100">
+          <div class="callout callout--ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><div><p><strong>Removed:</strong> GPS location, date and time, camera and phone model, serial numbers, software, author and copyright notes, comments, XMP and IPTC data, and the original embedded colour profile.</p></div></div>
+          <div class="callout callout--warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><div><p><strong>Not affected:</strong> anything visible in the image itself — faces, signs, documents, reflections or screens. Look carefully before sharing.</p></div></div>
+          <div class="callout callout--neutral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><p><strong>Good to know:</strong> rotation is applied to the pixels so your photo looks the same. Animated images become a single frame. Your browser may add a standard sRGB colour profile to the new file — it describes colours only and contains no personal information.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" aria-labelledby="privacy-info-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Privacy information</span>
+          <h2 id="privacy-info-title">What Happens to Your Information</h2>
+        </div>
+        <div class="privacy-grid">
+          <div class="privacy-item privacy-item--device" data-reveal><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg> On your device</h3><p>Your photo is read, displayed, processed and verified entirely inside your browser using built-in image features.</p></div>
+          <div class="privacy-item privacy-item--external" data-reveal data-reveal-delay="80"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg> Sent elsewhere</h3><p>Nothing. PhotoSafe makes no network requests with your photo or its metadata.</p></div>
+          <div class="privacy-item privacy-item--never" data-reveal data-reveal-delay="160"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg> Retention</h3><p>Photos exist only in this page's memory and are released when you start over or close the page. We never store them.</p></div>
+        </div>
+        <p class="text-center mt-8"><a class="link-arrow" href="../privacy-policy.html">Full Privacy Policy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ps-faq-title">
+      <div class="container container--narrow">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">FAQ</span>
+          <h2 id="ps-faq-title">Frequently Asked Questions</h2>
+        </div>
+        <div class="accordion">
+      <div class="accordion__item">
+        <h3 class="accordion__heading">
+          <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="ps-faq-0" id="ps-faq-0-btn">
+            <span>What is photo metadata?</span><span class="accordion__icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion__panel" id="ps-faq-0" role="region" aria-labelledby="ps-faq-0-btn">
+          <p>Metadata is hidden information saved inside an image file. Photos from phones and cameras often include the date and time, the device model and sometimes precise GPS location. Common formats include EXIF, XMP and IPTC.</p>
+        </div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__heading">
+          <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="ps-faq-1" id="ps-faq-1-btn">
+            <span>How does PhotoSafe remove metadata?</span><span class="accordion__icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion__panel" id="ps-faq-1" role="region" aria-labelledby="ps-faq-1-btn">
+          <p>PhotoSafe draws your photo onto a blank canvas in your browser and saves a completely new image from the visible pixels. Hidden sections such as EXIF, GPS and XMP aren't copied. PhotoSafe then inspects the new file to verify that the metadata sections it checks for are gone. A standard sRGB colour profile added by your browser is not personal data and is reported separately.</p>
+        </div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__heading">
+          <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="ps-faq-2" id="ps-faq-2-btn">
+            <span>Is my photo uploaded anywhere?</span><span class="accordion__icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion__panel" id="ps-faq-2" role="region" aria-labelledby="ps-faq-2-btn">
+          <p>No. PhotoSafe works entirely within your browser on your device. Your photo is not uploaded to PYNEK Pro or anyone else, and it is cleared from the page when you reset or leave.</p>
+        </div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__heading">
+          <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="ps-faq-3" id="ps-faq-3-btn">
+            <span>Which image formats are supported?</span><span class="accordion__icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion__panel" id="ps-faq-3" role="region" aria-labelledby="ps-faq-3-btn">
+          <p>JPEG, PNG and WebP, up to 30 MB and 40 megapixels. HEIC/HEIF photos (common on iPhones) aren't supported by most browsers — set your iPhone camera to "Most Compatible" or share the photo as a JPEG first. Animated images will be saved as a single still frame.</p>
+        </div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__heading">
+          <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="ps-faq-4" id="ps-faq-4-btn">
+            <span>Will the photo lose quality?</span><span class="accordion__icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion__panel" id="ps-faq-4" role="region" aria-labelledby="ps-faq-4-btn">
+          <p>PNG output is lossless. JPEG and WebP are re-compressed: PhotoSafe defaults to 92% quality, which is visually indistinguishable for most photos, and you can raise it to 100%. The image keeps its original dimensions.</p>
+        </div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__heading">
+          <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="ps-faq-5" id="ps-faq-5-btn">
+            <span>Are colours affected?</span><span class="accordion__icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion__panel" id="ps-faq-5" role="region" aria-labelledby="ps-faq-5-btn">
+          <p>The original embedded colour profile is not carried over (some browsers add a standard, non-personal sRGB profile instead). Most phone photos look the same, but images from professional cameras that use wide-gamut colour profiles may look slightly different. Keep your original if exact colour matters.</p>
+        </div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__heading">
+          <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="ps-faq-6" id="ps-faq-6-btn">
+            <span>Does PhotoSafe remove everything that could identify me?</span><span class="accordion__icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion__panel" id="ps-faq-6" role="region" aria-labelledby="ps-faq-6-btn">
+          <p>PhotoSafe removes hidden metadata and verifies the types it checks for. It can't change what is visible in the photo — faces, house numbers, vehicle plates, documents or screens in the background. Always look at the picture itself before sharing.</p>
+        </div>
+      </div>
+    </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band" data-reveal>
+          <h2>Sharing a photo file today?</h2>
+          <p>Take ten seconds to remove its hidden details first.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary btn--lg" href="../products/photosafe.html#try">Get Started with PhotoSafe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--ghost-light btn--lg" href="../articles/what-your-photos-reveal-metadata.html">Learn about metadata</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="../index.html" aria-label="PYNEK Pro home">
+            <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="logo-grad-f" x1="6" y1="3" x2="34" y2="37" gradientUnits="userSpaceOnUse"><stop stop-color="#2F6BFF"/><stop offset="1" stop-color="#14C4E3"/></linearGradient></defs><path d="M20 2.5l14 5.1v10.6c0 8.9-5.9 16.3-14 19.3C11.9 34.5 6 27.1 6 18.2V7.6L20 2.5z" fill="url(#logo-grad-f)"/><path d="M15.5 28V12.5h6.2a5.2 5.2 0 0 1 0 10.4h-6.2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21.7" cy="17.7" r="1.7" fill="#fff"/></svg>
+            <span class="brand__text">PYNEK <span>Pro</span></span>
+          </a>
+          <p>Simple tools for safer digital experiences. Your digital life, better protected.</p>
+          <p>PYNEK Pro is a consumer initiative of PYNEK Technologies Pvt. Ltd.</p>
+          <p class="footer-privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Our tools run in your browser wherever possible.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Products</h2>
+          <ul class="footer-links">
+            <li><a href="../products/linksafe.html">LinkSafe</a></li>
+            <li><a href="../products/photosafe.html">PhotoSafe</a></li>
+            <li><a href="../products/cybercheck.html">CyberCheck</a></li>
+            <li><a href="../products.html">All products</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Company</h2>
+          <ul class="footer-links">
+            <li><a href="../about.html">About PYNEK Pro</a></li>
+            <li><a href="../how-it-works.html">How It Works</a></li>
+            <li><a href="../learn.html">Knowledge Hub</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Legal</h2>
+          <ul class="footer-links">
+            <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="../terms.html">Terms of Service</a></li>
+            <li><a href="../privacy-policy.html#cookies">Cookies</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span data-current-year>2026</span> PYNEK Technologies Pvt. Ltd. All rights reserved.</p>
+        <p>PYNEK Pro tools provide guidance and cannot guarantee complete protection.</p>
+      </div>
+    </div>
+  </footer>
+  <button class="back-to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+  <template id="icon-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></template>
+<template id="icon-check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></template>
+<template id="icon-alert-triangle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4M12 17h.01"/></svg></template>
+<template id="icon-alert-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></template>
+<template id="icon-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></template>
+<template id="icon-arrow-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></template>
+<template id="icon-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></template>
+<template id="icon-map-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></template>
+<template id="icon-shield-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5.5c0 4.3-2.9 8.2-7 9.5-4.1-1.3-7-5.2-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></template>
+</body>
+</html>

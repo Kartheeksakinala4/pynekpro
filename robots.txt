@@ -1,0 +1,6 @@
+# PYNEK Pro
+User-agent: *
+Allow: /
+Disallow: /articles/article-template.html
+
+Sitemap: https://pynekpro.com/sitemap.xml
