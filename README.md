@@ -136,6 +136,10 @@ Scripts load with `defer`. Each page loads the shared core plus only the tool sc
    ```bash
    grep -rl "https://pynekpro.com" . --exclude-dir=.git | xargs sed -i 's#https://pynekpro.com#https://your-domain.example#g'
    ```
+   **404 page base path.** `404.html` can be served at any URL depth, so it uses root-absolute links. They currently point to `/pynekpro/` for the GitHub Pages project site. When you serve the site from the root of your own domain, change them to `/`:
+   ```bash
+   sed -i 's#"/pynekpro/#"/#g' 404.html
+   ```
 2. **Mailboxes.** `hello@`, `support@` and `privacy@pynekpro.com` must exist, or be replaced in the HTML and `config.js`.
 3. **Legal review.** Have qualified counsel review `privacy-policy.html` and `terms.html`.
 4. **Statuses.** Confirm every product status in `products.js` reflects reality.
@@ -153,7 +157,7 @@ The site is fully static: upload the repository contents, excluding `.git` and `
 - **Netlify or Cloudflare Pages:** use the repository root as the publish directory, with no build command. `_headers` applies the security and cache headers.
 - **Apache or cPanel:** `.htaccess` sets the HTTPS redirect, CSP and security headers, caching, compression and the 404 page.
 - **nginx:** copy the headers from `_headers` into your `server` block and add `error_page 404 /404.html;`.
-- **GitHub Pages:** works, but can't set security headers. Prefer a host that can.
+- **GitHub Pages:** works, but can't set security headers. Prefer a host that can. The project site lives at `https://<user>.github.io/pynekpro/`, and `404.html` is already configured for that subfolder. If a merge doesn't trigger a new deployment (check **Actions → pages build and deployment**), go to **Settings → Pages**, switch the branch to *None*, save, then switch back to `main` and `/ (root)` and save again.
 
 **Content-Security-Policy.** The site uses no inline scripts and no inline style attributes, so it runs under a strict policy:
 
