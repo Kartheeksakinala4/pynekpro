@@ -27,7 +27,7 @@
   --navy-800: #0c1a42;
   --midnight-700: #13265c;
   --midnight-600: #1c3479;
-  --blue-600: #1f5bff;
+  --blue-600: #1a4fe0;
   --blue-500: #2f6bff;   /* Electric Blue */
   --blue-400: #5a8bff;
   --blue-100: #e5edff;
@@ -46,9 +46,9 @@
   --ink: #0b1530;
 
   /* Semantic status colours (always paired with text/icons, never colour only) */
-  --ok-600: #0f8a5f;
+  --ok-600: #0b6e4c;
   --ok-100: #dcf5ea;
-  --warn-600: #a86200;
+  --warn-600: #8a4f00;
   --warn-100: #fff1d6;
   --risk-600: #c2333b;
   --risk-100: #fde4e5;

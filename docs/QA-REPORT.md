@@ -20,6 +20,22 @@
 | JSON-LD blocks (88) parse correctly | ✅ |
 | `prefers-reduced-motion` | ✅ Animations disabled; no errors |
 
+## Lighthouse (Chromium, mobile emulation)
+
+| Scope | Accessibility | Best Practices | SEO |
+| --- | --- | --- | --- |
+| All 44 indexable pages | **100** | **100** | **100** |
+| `404.html`, `article-template.html` | 100 | 100 | 66 — expected, as both are intentionally `noindex` |
+
+Performance (simulated slow 4G, mid-range mobile): **93–96**. Cumulative Layout Shift is **0** and LCP is 2.6–3.0 s. The remaining opportunity is render-blocking CSS: six modular stylesheets are kept separate by design, with no build step. Bundling them at deploy time would recover a few points.
+
+### Issues found and fixed during this audit
+
+- **Status badges and text links:** colour contrast below WCAG AA (as low as 3.8:1). The status colours and the text-link colour were darkened to at least 5.4:1. Electric Blue is kept for buttons and accents.
+- **Dropdown chevrons:** collapsed to zero width at 1181–1300 px viewports. Fixed, and a sweep of all pages at 3 widths now finds no collapsed icons.
+- **Headings:** the wide full stop in the Plus Jakarta Sans heading font was tightened in `<h1>` and `<h2>` headings.
+- **Homepage membership preview:** redesigned as readable rows.
+
 ## Viewports tested
 
 - Desktop: 1366 × 900
@@ -74,7 +90,7 @@ Screenshots were reviewed for the following:
 
 1. **Real devices:** iPhone Safari and Android Chrome, including live camera QR scanning over HTTPS. Headless Chromium has no camera and no `BarcodeDetector`.
 2. **Other browser engines:** Firefox and WebKit/Safari regression runs.
-3. **Lighthouse** performance, accessibility and SEO audit on the deployed URL.
+3. **Lighthouse on the deployed URL**, to confirm production compression and caching. The local audit above used an unoptimised development server.
 4. **Screen reader** pass with NVDA or VoiceOver.
 5. **Real backends:** end-to-end tests once connected (newsletter double opt-in emails, ticketing).
 6. **Legal review** of the Privacy Policy and Terms.
