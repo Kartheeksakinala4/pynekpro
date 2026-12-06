@@ -1,7 +1,7 @@
 {
   "name": "PYNEK Pro",
   "short_name": "PYNEK Pro",
-  "description": "Simple tools for safer digital experiences.",
+  "description": "Your Digital Life. Your Data. Your Control.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
